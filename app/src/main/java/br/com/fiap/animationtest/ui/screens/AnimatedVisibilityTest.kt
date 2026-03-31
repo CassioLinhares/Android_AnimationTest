@@ -1,5 +1,10 @@
 package br.com.fiap.animationtest.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,18 +49,27 @@ fun AnimatedVisibilityTest(navController: NavHostController) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            color = Color(0xFFDFF2BF), // Verde claro de sucesso
-            shape = RoundedCornerShape(8.dp),
-            tonalElevation = 0.dp
-        ) {
-            Text(
-                text = "Operação realizada com sucesso!",
-                modifier = Modifier.padding(16.dp),
-                color = Color(0xFF4F8A10)
-            )
-        }
+       AnimatedVisibility(
+           visible = isVisible,
+           enter = slideInVertically() + fadeIn(),
+           exit = slideOutVertically() + fadeOut()
+
+       ) {
+           Surface(
+               modifier = Modifier.fillMaxWidth(),
+               color = Color(0xFFDFF2BF), // Verde claro de sucesso
+               shape = RoundedCornerShape(8.dp),
+               tonalElevation = 0.dp
+           ) {
+               Text(
+                   text = "Operação realizada com sucesso!",
+                   modifier = Modifier.padding(16.dp),
+                   color = Color(0xFF4F8A10)
+               )
+           }
+       }
+
+
         Spacer(modifier = Modifier.height(8.dp))
         Button(
             onClick = {

@@ -43,25 +43,39 @@ fun CrossfadeTest(navController: NavHostController) {
         verticalArrangement = Arrangement.Center
     ) {
 
-        IconButton(
-            onClick = { isPlaying = true }) {
-            Icon(
-                imageVector = Icons.Default.PlayArrow,
-                contentDescription = "Play",
-                modifier = Modifier.size(64.dp),
-                tint = Color.Blue
-            )
+        Crossfade(
+            targetState = isPlaying,
+            animationSpec = tween(durationMillis = 500)
+        ) {
+            when (it) {
+                false -> {
+                    IconButton(
+                        onClick = { isPlaying = true }) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = "Play",
+                            modifier = Modifier.size(64.dp),
+                            tint = Color.Blue
+                        )
+                    }
+                }
+                true -> {
+
+                    IconButton(
+                        onClick = { isPlaying = false }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close, // Ou um ícone de Pause
+                            contentDescription = "Pause",
+                            modifier = Modifier.size(64.dp),
+                            tint = Color.Red
+                        )
+                    }
+                }
+            }
         }
 
-        IconButton(
-            onClick = { isPlaying = false }) {
-            Icon(
-                imageVector = Icons.Default.Close, // Ou um ícone de Pause
-                contentDescription = "Pause",
-                modifier = Modifier.size(64.dp),
-                tint = Color.Red
-            )
-        }
+
         Text(text = if (isPlaying) "Reproduzindo..." else "Pausado")
         Spacer(modifier = Modifier.height(48.dp))
         Button(

@@ -16,7 +16,56 @@ fun Navegacao() {
 
     NavHost(
         navController = navController,
-        startDestination = "home"
+        startDestination = "home",
+        // Animações padrão para todas as rotas deste NavHost
+        enterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope
+                    .SlideDirection
+                    .Start,
+                animationSpec = tween(
+                    700
+                )
+            ) + fadeIn(
+                animationSpec = tween(
+                    700
+                )
+            )
+        },
+        exitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope
+                    .SlideDirection
+                    .Start,
+                animationSpec = tween(
+                    700
+                )
+            ) + fadeOut(
+                animationSpec = tween(
+                    700
+                )
+            )
+        },
+        popEnterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope
+                    .SlideDirection
+                    .End,
+                animationSpec = tween(
+                    700
+                )
+            )
+        },
+        popExitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope
+                    .SlideDirection
+                    .End,
+                animationSpec = tween(
+                    700
+                )
+            )
+        }
     ) {
         composable("home") { Home(navController) }
         composable("animate-content-size") { AnimateContentSizeTest(navController) }
